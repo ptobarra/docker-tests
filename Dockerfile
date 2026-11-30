@@ -1,6 +1,9 @@
 #FROM baseImage
 FROM python:3.12.16-slim
 
+LABEL org.opencontainers.image.source="https://github.com/ptobarra/docker-tests" \
+      org.opencontainers.image.description="Flask service containerized with Docker and uv"
+
 # Install uv (pinned to match local uv that generated uv.lock)
 COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /usr/local/bin/uv
 
